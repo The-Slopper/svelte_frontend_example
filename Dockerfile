@@ -1,11 +1,11 @@
-# Svelte Frontend - (c) 2026 Example Org
-FROM debian:stable-slim
+# Svelte Frontend Example - (c) 2026 Example Org
+FROM node:16-alpine
 
 WORKDIR /app
 
 COPY . .
-RUN make setup
+RUN npm install
 
-EXPOSE 3000
+EXPOSE 8080
 
-CMD ["sh", "-c", "make up"]
+CMD ["sh", "-c", "npm run dev"]
